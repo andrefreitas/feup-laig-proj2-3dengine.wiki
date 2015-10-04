@@ -1,0 +1,38 @@
+== Introdução ==
+As display lists são estruturas optimizadas do OpenGL para armazenar um conjunto de instruções. Assim, se tivermos instruções OpenGL que não queiramos estar sempre a repetir o código, invocamos uma Display List. Vejamos o seguinte exemplo: 
+
+{{{
+#!c++
+// create one display list
+GLuint index = glGenLists(1);
+
+// compile the display list, store a triangle in it
+glNewList(index, GL_COMPILE);
+    glBegin(GL_TRIANGLES);
+    glVertex3fv(v0);
+    glVertex3fv(v1);
+    glVertex3fv(v2);
+    glEnd();
+glEndList();
+...
+
+// draw the display list
+glCallList(index);
+...
+
+// delete it if it is not used any more
+glDeleteLists(index, 1);
+
+}}}
+
+== Implementação no Projeto ==
+A linguagem LSF tem agora a possibilidade de dizer se um determinado Nó é uma display list, assim se um nó tiver uma referência para um nó que seja um display list, então na estrutura interna terá um ponteiro para essa D.L.
+{{{
+#!xml
+<!-- tem de existir, pelo menos, um bloco "node" -->
+<!-- o parâmetro displaylist (booleano) é opcional -->
+<!-- se este parâmetro não estiver declarado assume-se o valor false -->
+<node id="ss" displaylist=”tt”>
+}}}
+
+Assim, é necessário criar uma função buildDisplayList(); que torna as subárvores que são display lists num único nó. Por consequente temos que criar um ponteiro (ou outro) para uma displayList no LSFnode. Após fazer a construção das display lists, chama-se normalmente o render. Tendo agora cada nó como filhos noderefs, primitivas ou displayList.
