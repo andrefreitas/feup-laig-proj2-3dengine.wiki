@@ -1,0 +1,19 @@
+No segundo trabalho foram introduzidas 4 novas primitivas em que temos que usar Evaluators do OpenGl. A sua implementação na linguagem LSF é a seguinte:
+{{{
+#!xml
+<children>
+       <!- Plano -->
+      <plane strides=”ii” />
+      <!- Patch -->
+      <patch order=”ii” partsU=”ii” partsV=”ii” compute=”ss”>
+            <controlpoint x=”ff” y=”ff” z=”ff” />
+            <!- (...) -->
+      </patch>
+      <!- Veículo -->
+      <vehicle />
+       <!- Terreno -->
+      <terrain heightmap=”ss” texturemap=”ss” fragmentshader=”ss” vertexshader =”ss”/>
+</children>
+
+}}}
+De notar que o Veículo é para ser implementado livremente pelos grupos, tendo apenas de usar no mínimo 2 evaluators. Todas as primitiva são criadas à custa de Evaluators.
